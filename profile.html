@@ -1,116 +1,602 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07111c" />
-  <title>CIA PROFILES // PERSONNEL ARCHIVE</title>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/styles.css" />
-  <style>
-    :root{--bg:#07111c;--panel:#0c1a28;--panel2:#102235;--line:rgba(130,174,198,.18);--cyan:#62d8e8;--cyan2:#a4f1f5;--muted:#8195a7;--text:#e7f0f5;--gold:#c5a66b;--red:#e36d78;--mono:"IBM Plex Mono",monospace;--display:"Rajdhani",sans-serif;--body:"DM Sans",sans-serif}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#18344a 0%,transparent 52%),linear-gradient(145deg,#050b12,#091725 60%,#07111c);color:var(--text);font-family:var(--body);padding:28px 18px 100px}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(130,174,198,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(130,174,198,.08) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-    .container{position:relative;z-index:1;width:min(1120px,100%);margin:auto}
-    header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;margin-bottom:28px;border:1px solid var(--line);border-left:3px solid var(--cyan);background:linear-gradient(110deg,rgba(17,39,56,.96),rgba(8,21,33,.88));box-shadow:0 18px 55px #0003}
-    header h2{font:700 clamp(20px,3vw,29px)/1 var(--display);letter-spacing:2px;color:var(--cyan)!important;margin:0}header p{font:10px var(--mono);letter-spacing:1.4px;color:var(--muted);margin:7px 0 0}
-    .header-seal{display:flex;align-items:center;gap:10px;color:var(--muted);font:10px var(--mono);letter-spacing:1px}.header-seal svg{width:28px;height:28px;stroke:var(--cyan);fill:none;stroke-width:1.5}
-    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 16px}.eyebrow{font:10px var(--mono);letter-spacing:2px;color:var(--cyan)}.section-heading h2{font:700 30px/1.05 var(--display);margin:5px 0;color:var(--text)}.section-heading p{font-size:13px;color:var(--muted);margin:0}.record-count{font:11px var(--mono);padding:8px 11px;border:1px solid var(--line);color:var(--cyan2);white-space:nowrap}
-    .folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}
-    .dossier-folder{position:relative;text-align:left;min-height:210px;padding:22px 18px 16px;background:linear-gradient(145deg,#132a3c,#0b1927 75%);border:1px solid rgba(120,177,199,.25);border-radius:4px;color:var(--text);cursor:pointer;overflow:hidden;transition:.22s ease;box-shadow:0 12px 28px #0002}
-    .dossier-folder:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(98,216,232,.06),transparent 70%);transform:translateX(-100%);transition:.5s}.dossier-folder:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 16px 35px #0005,0 0 22px #62d8e81c}.dossier-folder:hover:before{transform:translateX(100%)}
-    .folder-tab{position:absolute;top:0;left:18px;width:75px;height:5px;background:var(--cyan);box-shadow:0 0 12px #62d8e855}.folder-top{display:flex;justify-content:space-between;align-items:center}.folder-index{font:11px var(--mono);color:#68869a}.folder-status{font:9px var(--mono);letter-spacing:1px;color:#8cd8b3}.folder-status i{display:inline-block;width:6px;height:6px;background:#73d5a0;border-radius:50%;margin-right:5px;box-shadow:0 0 8px #73d5a0}.folder-art{display:block;margin:18px 0 10px}.folder-art svg{width:38px;height:38px;stroke:var(--cyan);fill:none;stroke-width:1.2}.folder-title{display:block;font:700 21px var(--display);letter-spacing:1px}.folder-meta{display:block;margin-top:4px;font:9px var(--mono);letter-spacing:.6px;color:var(--muted)}.folder-meta span{padding:0 5px;color:var(--cyan)}.folder-open{display:flex;align-items:center;gap:6px;margin-top:18px;padding-top:11px;border-top:1px solid var(--line);font:10px var(--mono);letter-spacing:1px;color:var(--cyan)}.folder-open svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7}
-    .empty-state{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:55px 20px;border:1px dashed var(--line);background:#0b1925;color:var(--muted);font-size:13px}.empty-state b{font:700 18px var(--display);letter-spacing:1px;color:var(--text)}.empty-icon svg{width:34px;height:34px;stroke:var(--cyan);fill:none;stroke-width:1.3}
-    .primary-actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.action-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 16px;background:#123047;border:1px solid #2c6478;color:var(--cyan2);font:600 11px var(--mono);letter-spacing:1px;cursor:pointer;transition:.2s}.action-btn:hover{background:#19435a;border-color:var(--cyan)}.action-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
-    #btnBack{display:none}
-    .bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:5px;padding:12px 15px calc(12px + env(safe-area-inset-bottom));background:rgba(5,13,21,.94);border-top:1px solid var(--line);backdrop-filter:blur(16px)}.nav-item{padding:10px 22px;color:#8195a7;text-decoration:none;font:10px var(--mono);letter-spacing:1.4px;border:1px solid transparent;transition:.2s}.nav-item:hover,.nav-item.active{color:var(--cyan);border-color:#2b6273;background:#102638}
-    .overlay{display:none;position:fixed;z-index:50;inset:0;align-items:center;justify-content:center;padding:18px;background:rgba(1,7,13,.82);backdrop-filter:blur(9px)}
-    .dossier-paper,.book{position:relative;width:min(820px,100%);max-height:min(88vh,900px);overflow:auto;background:#f2f0e8;color:#1d2a32;box-shadow:0 30px 100px #0009;border:1px solid #d4d1c7}
-    .dossier-paper{padding:34px clamp(20px,5vw,48px)}.dossier-paper:before,.book:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(0deg,transparent 0 27px,#a8b3b5 28px)}
-    .dossier-paper h3,.page h3{position:relative;font:700 25px var(--display);letter-spacing:2px;color:#163b4c;border-bottom:2px solid #315b69;padding-bottom:12px;margin:0 0 20px}.dossier-paper p{position:relative;font:12px var(--mono);margin:8px 0}.dossier-paper b{color:#315b69}.close-btn{position:absolute;z-index:3;right:15px;top:15px;width:34px;height:34px;border:1px solid #9aa9aa;background:#e4e8e5;color:#203a46;font:15px var(--mono);cursor:pointer}.close-btn:hover{background:#d6e4e5}
-    .dossier-meta-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.dossier-meta-grid div{padding:12px;border:1px solid #c6ceca;background:#e9eee9}.dossier-meta-grid span{display:block;font:9px var(--mono);letter-spacing:1px;color:#687b7e}.dossier-meta-grid b{display:block;margin-top:5px;font:600 12px var(--mono);color:#183d4d}.status-live{color:#24734e!important}
-    .document-rule{position:relative;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #9ba9a5;padding:10px 0;font:10px var(--mono);letter-spacing:1px;color:#315b69}.operation-log{position:relative;max-height:270px;overflow:auto}.operation-row{display:flex;justify-content:space-between;gap:15px;padding:11px 2px;border-bottom:1px dotted #b3bbb5;font-size:12px}.operation-row div{display:flex;flex-direction:column;gap:4px}.operation-row div span{font:9px var(--mono);color:#718184}.operation-row div b{font-weight:600}.operation-row strong{white-space:nowrap;color:#1d4657;font:600 12px var(--mono)}.empty-log{padding:25px;text-align:center;color:#7b8886;font:10px var(--mono)}
-    .terminate-action{position:relative;display:flex;justify-content:flex-end;margin-top:22px}.btn-terminate{padding:11px 16px;border:1px solid #b45c62;background:#f5e7e5;color:#8f303b;font:600 10px var(--mono);letter-spacing:1px;cursor:pointer}.btn-terminate:hover{background:#efd2d0}
-    .book{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:620px;perspective:1400px}.page{position:relative;display:flex;flex-direction:column;min-width:0;padding:30px 25px 22px;background:#f4f2e9;overflow:auto}.page-front{border-right:1px solid #c4c9c2}.page-back{display:none;background:#ecefe9}.page h3{font-size:21px;margin:0 0 8px}.page-kicker{position:relative;font:9px var(--mono);letter-spacing:1.5px;color:#738385;margin-bottom:15px}.document-subtitle{display:block;margin-top:5px;font:9px var(--mono);letter-spacing:1px;color:#76878a}.month-controls{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0 15px;padding:10px;background:#e6ebe6;border:1px solid #c6d0c9}.month-controls label{display:flex;align-items:center;gap:5px;margin-right:4px;font:9px var(--mono);letter-spacing:1px;color:#42616b}.month-controls svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5}.month-controls select,.month-controls button{min-height:32px;padding:5px 8px;border:1px solid #aabbb7;background:#f8f8f2;color:#284957;font:10px var(--mono)}.month-controls button{background:#214b5a;color:#fff;cursor:pointer}.memoirs-document-head{display:grid;grid-template-columns:82px 1fr auto;gap:8px;padding:7px 5px;border-bottom:1px solid #829a99;font:8px var(--mono);letter-spacing:.6px;color:#668087}.audit-list{position:relative;flex:1;min-height:180px}.memoir-entry{position:relative;display:grid;grid-template-columns:82px 1fr auto;gap:8px;align-items:start;padding:10px 5px;border-bottom:1px dotted #c0c8c0;font-size:10px}.memoir-date b{display:block;font:600 10px var(--mono);color:#315b69}.memoir-date small,.memoir-description small{display:block;margin-top:4px;font:8px var(--mono);color:#7a8986}.memoir-description b{display:block;font-size:10px;font-weight:600;color:#263c42}.memoir-entry>strong{font:600 10px var(--mono);white-space:nowrap;color:#234d5b}.memoir-entry.is-terminated .memoir-description small{color:#a24d55}.memoirs-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:42px 12px;text-align:center;color:#7d8d89}.memoirs-empty svg{width:30px;height:30px;stroke:#668b91;fill:none;stroke-width:1.3}.memoirs-empty b{font:600 12px var(--mono);color:#3c5a61}.memoirs-empty span{font-size:10px}.document-total{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding:13px 10px;border-top:2px solid #315b69;background:#e7ece6}.document-total span{font:9px var(--mono);letter-spacing:.7px;color:#536d70}.document-total b{font:700 15px var(--display);color:#193e4c}.page-counter{display:block;text-align:right;margin-top:7px;font:8px var(--mono);color:#87938f}.document-pagination{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #c5ccc5}.document-pagination button{display:flex;align-items:center;gap:4px;padding:7px 9px;border:1px solid #9eaeaa;background:#e4eae4;color:#315663;font:9px var(--mono);cursor:pointer}.document-pagination button:disabled{opacity:.35;cursor:not-allowed}.document-pagination svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5}.document-pagination span{font:9px var(--mono);color:#70817e}.swipe-hint{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:10px;border:1px solid #9caaa5;background:#e5ebe5;color:#315b69;font:10px var(--mono);cursor:pointer}.summary-cover{position:relative;padding:20px 14px;margin:18px 0;background:#dfe8e2;border:1px solid #b8c9c0}.summary-cover span,.summary-breakdown>span{font:9px var(--mono);letter-spacing:1.5px;color:#607d7c}.summary-cover h4{font:700 25px var(--display);color:#234b58;margin:7px 0}.summary-cover p{font-size:10px;color:#71817b;margin:0}.summary-stat{position:relative;display:flex;justify-content:space-between;padding:11px 3px;border-bottom:1px dotted #b7c2b9;font:9px var(--mono);color:#637875}.summary-stat b{font:600 13px var(--mono);color:#294f5b}.summary-breakdown{position:relative;margin-top:18px}.summary-breakdown>div{display:flex;justify-content:space-between;gap:10px;padding:9px 3px;border-bottom:1px dotted #b7c2b9;font-size:10px;color:#405b5e}.summary-breakdown>div b{font:600 10px var(--mono);color:#294f5b}.summary-breakdown p{font-size:10px;color:#7b8984}.summary-grand{position:relative;display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding:14px 10px;background:#214b5a;color:white}.summary-grand span{font:9px var(--mono);letter-spacing:1px}.summary-grand b{font:700 16px var(--display)}
-    @media(max-width:720px){body{padding:15px 12px 90px}header{padding:15px;align-items:flex-start}.header-seal{font-size:0}.header-seal svg{width:24px}.book{display:block;min-height:0;max-height:88vh;overflow:auto}.page{min-height:590px;padding:26px 18px 18px}.page-back{min-height:520px}.dossier-paper{padding:30px 18px}.section-heading h2{font-size:26px}.folder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dossier-folder{min-height:190px;padding:18px 13px 13px}.folder-title{font-size:18px}.folder-meta{font-size:8px}.nav-item{padding:10px 13px;font-size:9px}.month-controls{gap:5px}.month-controls label{width:100%}.month-controls select{flex:1}.memoir-entry{grid-template-columns:66px 1fr auto;gap:5px}.memoirs-document-head{grid-template-columns:66px 1fr auto;font-size:7px}.memoir-entry>strong{font-size:9px}}
-    @media(max-width:390px){.folder-grid{grid-template-columns:1fr}.dossier-folder{min-height:170px}.operation-row{font-size:11px}}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#050810" />
+<title>CIA PROFILES // PERSONNEL ARCHIVE — CLASSIFIED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050810;--bg-deep:#02040a;
+  --panel:#0a1220;--panel-2:#0e1a2c;--panel-3:#122438;
+  --line:rgba(120,180,220,.12);--line-mid:rgba(120,180,220,.22);--line-strong:rgba(120,200,240,.4);
+  --text:#e6f2fb;--text-dim:#8ba5bd;--muted:#5a7a94;--muted-deep:#3a5570;
+  --cyan:#3ee8f5;--cyan-glow:rgba(62,232,245,.15);--cyan-dim:rgba(62,232,245,.08);
+  --green:#2fffa8;--green-glow:rgba(47,255,168,.15);
+  --red:#ff3d5e;--red-glow:rgba(255,61,94,.15);
+  --amber:#ffbe3d;--amber-glow:rgba(255,190,61,.15);
+  --blue:#5c9dff;--violet:#a78bfa;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif;
+  --scan:repeating-linear-gradient(0deg,rgba(0,0,0,.15) 0px,rgba(0,0,0,.15) 1px,transparent 1px,transparent 3px);
+  /* paper palette */
+  --paper:#f4f2e9;--paper-2:#ecefe9;--ink:#1d2a32;--ink-2:#315b69;--ink-3:#687b7e;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--bg-deep)}
+body{
+  min-height:100vh;padding:20px 24px 110px;color:var(--text);font-family:var(--sans);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(20,80,120,.35),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%,rgba(100,50,150,.12),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 0% 80%,rgba(0,150,180,.08),transparent 60%),
+    linear-gradient(rgba(120,180,220,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,180,220,.03) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,auto,auto,40px 40px,40px 40px,auto;
+  position:relative;overflow-x:hidden;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:var(--scan);opacity:.4;mix-blend-mode:overlay}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.45) 100%)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+::selection{background:var(--cyan);color:var(--bg-deep)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(62,232,245,.25);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(62,232,245,.45)}
+
+.container{position:relative;z-index:2;width:min(1180px,100%);margin:auto}
+
+/* ================= TOPBAR ================= */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:14px 18px;margin-bottom:16px;
+  border:1px solid var(--line-mid);border-radius:14px;
+  background:linear-gradient(135deg,rgba(14,26,44,.9),rgba(8,16,28,.9));
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 0 1px rgba(62,232,245,.04),0 8px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.03);
+  position:relative;overflow:hidden;
+}
+.topbar:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.6}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{
+  width:46px;height:46px;display:grid;place-items:center;
+  border:1px solid rgba(62,232,245,.4);border-radius:11px;
+  background:radial-gradient(circle at 30% 30%,rgba(62,232,245,.2),rgba(62,232,245,.03));
+  color:var(--cyan);position:relative;
+  box-shadow:0 0 24px rgba(62,232,245,.15),inset 0 0 12px rgba(62,232,245,.06);
+}
+.brand-mark:after{content:"";position:absolute;inset:-3px;border:1px solid rgba(62,232,245,.15);border-radius:13px;animation:pulseRing 3s ease-in-out infinite}
+@keyframes pulseRing{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.8;transform:scale(1.05)}}
+.brand-name{font-size:15px;font-weight:900;letter-spacing:.22em}
+.brand-name span{color:var(--cyan)}
+.brand-sub{margin-top:4px;color:var(--muted);font:9px var(--mono);letter-spacing:.22em;font-weight:500}
+.chip{
+  display:flex;align-items:center;gap:7px;padding:8px 12px;
+  border:1px solid var(--line-mid);border-radius:8px;
+  color:#a6c4d8;font:10px var(--mono);letter-spacing:.1em;font-weight:500;
+  background:rgba(10,18,32,.6);white-space:nowrap;
+}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ================= STATUS BAR ================= */
+.status-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin-bottom:20px;padding:10px 16px;
+  border:1px solid var(--line);border-radius:10px;
+  background:linear-gradient(90deg,rgba(10,18,32,.85),rgba(8,16,28,.85));
+  color:var(--muted);font:10px var(--mono);letter-spacing:.12em;font-weight:500;
+  position:relative;overflow:hidden;
+}
+.status-bar:before{content:"";position:absolute;top:0;left:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--cyan),transparent)}
+.status-left,.status-right{display:flex;align-items:center;gap:9px}
+.status-left strong{color:var(--cyan);font-weight:600}
+.status-right{color:var(--green);text-shadow:0 0 8px rgba(47,255,168,.4)}
+
+/* ================= SECTION HEADING ================= */
+.section-kicker{
+  display:flex;align-items:center;gap:10px;margin-bottom:12px;
+  color:#8ba5bd;font:10px var(--mono);letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+}
+.section-kicker:before{content:"";width:8px;height:8px;border:1px solid var(--cyan);background:var(--cyan-dim);transform:rotate(45deg);flex:none;box-shadow:0 0 8px var(--cyan-glow)}
+.section-kicker:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line-mid),transparent)}
+.section-kicker .idx{color:var(--muted-deep);font-weight:400}
+
+.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:0 0 14px;flex-wrap:wrap}
+.eyebrow{font:10px var(--mono);letter-spacing:.22em;color:var(--cyan);font-weight:600}
+.section-heading h2{font:800 28px/1.05 var(--sans);margin:6px 0;color:var(--text);letter-spacing:.01em}
+.section-heading p{font-size:13px;color:var(--text-dim);margin:0}
+.record-count{
+  font:11px var(--mono);padding:9px 12px;border:1px solid var(--line-mid);
+  border-radius:8px;color:var(--cyan);white-space:nowrap;font-weight:600;
+  background:rgba(62,232,245,.05);letter-spacing:.1em;
+}
+
+/* ================= DOSSIER FOLDER GRID ================= */
+.folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.dossier-folder{
+  position:relative;text-align:left;min-height:216px;padding:22px 18px 16px;
+  background:linear-gradient(145deg,rgba(16,30,50,.92),rgba(8,16,28,.92));
+  border:1px solid var(--line-mid);border-radius:12px;color:var(--text);
+  cursor:pointer;overflow:hidden;transition:.22s ease;
+  box-shadow:0 12px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.025);
+}
+.dossier-folder:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:12px;
+  background:
+    linear-gradient(var(--cyan),var(--cyan)) top left/12px 1px no-repeat,
+    linear-gradient(var(--cyan),var(--cyan)) top left/1px 12px no-repeat,
+    linear-gradient(var(--cyan),var(--cyan)) top right/12px 1px no-repeat,
+    linear-gradient(var(--cyan),var(--cyan)) top right/1px 12px no-repeat,
+    linear-gradient(var(--cyan),var(--cyan)) bottom left/12px 1px no-repeat,
+    linear-gradient(var(--cyan),var(--cyan)) bottom left/1px 12px no-repeat,
+    linear-gradient(var(--cyan),var(--cyan)) bottom right/12px 1px no-repeat,
+    linear-gradient(var(--cyan),var(--cyan)) bottom right/1px 12px no-repeat;
+  opacity:.5;transition:.22s;
+}
+.dossier-folder:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 20%,rgba(62,232,245,.08),transparent 70%);
+  transform:translateX(-100%);transition:.5s;
+}
+.dossier-folder:hover{transform:translateY(-4px);border-color:rgba(62,232,245,.55);box-shadow:0 16px 44px rgba(0,0,0,.4),0 0 30px rgba(62,232,245,.15)}
+.dossier-folder:hover:before{transform:translateX(100%)}
+.dossier-folder:hover:after{opacity:.9}
+.folder-tab{position:absolute;top:0;left:18px;width:75px;height:3px;background:var(--cyan);box-shadow:0 0 12px rgba(62,232,245,.5)}
+.folder-top{display:flex;justify-content:space-between;align-items:center}
+.folder-index{font:11px var(--mono);color:var(--muted);letter-spacing:.06em}
+.folder-status{font:9px var(--mono);letter-spacing:.12em;color:var(--green);font-weight:600}
+.folder-status i{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:5px;box-shadow:0 0 8px var(--green);animation:blink 2s infinite}
+.folder-art{display:block;margin:18px 0 10px}
+.folder-art svg{width:38px;height:38px;stroke:var(--cyan);fill:none;stroke-width:1.2}
+.folder-title{display:block;font:800 21px var(--sans);letter-spacing:.01em}
+.folder-meta{display:block;margin-top:5px;font:9px var(--mono);letter-spacing:.06em;color:var(--muted)}
+.folder-meta span{padding:0 5px;color:var(--cyan)}
+.folder-open{
+  display:flex;align-items:center;gap:6px;margin-top:16px;padding-top:11px;
+  border-top:1px solid var(--line);font:10px var(--mono);letter-spacing:.12em;
+  color:var(--cyan);font-weight:600;
+}
+.folder-open svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7}
+
+/* ================= EMPTY STATE ================= */
+.empty-state{
+  display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+  padding:55px 20px;border:1px dashed var(--line-mid);border-radius:12px;
+  background:rgba(10,18,32,.6);color:var(--text-dim);font-size:13px;
+}
+.empty-state b{font:800 17px var(--sans);letter-spacing:.04em;color:var(--text)}
+.empty-icon svg{width:36px;height:36px;stroke:var(--cyan);fill:none;stroke-width:1.3;opacity:.7}
+
+/* ================= ACTION BUTTONS ================= */
+.primary-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.action-btn{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 18px;
+  border:1px solid var(--line-strong);border-radius:8px;
+  background:rgba(62,232,245,.07);color:var(--cyan);
+  font:700 10px var(--mono);letter-spacing:.16em;transition:.2s;
+  position:relative;overflow:hidden;
+}
+.action-btn:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+  transform:translateX(-100%);transition:transform .5s;
+}
+.action-btn:hover:before{transform:translateX(100%)}
+.action-btn:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(62,232,245,.15);border-color:var(--cyan)}
+.action-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.action-btn.danger{border-color:rgba(255,61,94,.5);color:var(--red);background:rgba(255,61,94,.07)}
+.action-btn.danger:hover{border-color:var(--red);box-shadow:0 0 24px rgba(255,61,94,.2)}
+#btnBack{display:none}
+
+/* ================= BOTTOM NAV ================= */
+.bottom-nav{
+  position:fixed;z-index:50;bottom:0;left:0;right:0;
+  display:flex;justify-content:center;gap:6px;
+  padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line-mid);
+  background:linear-gradient(180deg,rgba(5,10,20,.85),rgba(3,6,12,.95));
+  backdrop-filter:blur(20px);
+  box-shadow:0 -8px 32px rgba(0,0,0,.5);
+}
+.nav-item{
+  min-width:118px;display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:12px 16px;border:1px solid transparent;border-radius:8px;
+  color:#6d8aa4;text-decoration:none;font:600 10px var(--mono);
+  letter-spacing:.14em;transition:.2s;position:relative;
+}
+.nav-item:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.nav-item.active{
+  border-color:rgba(62,232,245,.35);background:rgba(62,232,245,.08);
+  color:var(--cyan);box-shadow:0 0 20px rgba(62,232,245,.1);
+}
+.nav-item.active:before{
+  content:"";position:absolute;top:-1px;left:20%;right:20%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 12px var(--cyan);
+}
+
+/* ================= OVERLAY / DOSSIER PAPER ================= */
+.overlay{
+  display:none;position:fixed;z-index:50;inset:0;align-items:center;justify-content:center;
+  padding:18px;background:rgba(2,4,10,.85);backdrop-filter:blur(16px);
+  animation:fadeIn .2s ease;
+}
+.overlay.show{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.dossier-paper,.book{
+  position:relative;width:min(880px,100%);max-height:min(88vh,900px);overflow:auto;
+  background:var(--paper);color:var(--ink);
+  box-shadow:0 30px 100px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.4);
+  border:1px solid #d4d1c7;border-radius:6px;
+  animation:popIn .3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.dossier-paper{padding:34px clamp(20px,5vw,48px)}
+.dossier-paper:before,.book:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+  background:repeating-linear-gradient(0deg,transparent 0 27px,#a8b3b5 28px);
+}
+.close-btn{
+  position:absolute;z-index:3;right:15px;top:15px;width:34px;height:34px;
+  border:1px solid #9aa9aa;background:#e4e8e5;color:#203a46;
+  font:15px var(--mono);border-radius:4px;transition:.2s;
+}
+.close-btn:hover{background:#d6e4e5;transform:rotate(90deg)}
+.dossier-paper h3,.page h3{
+  position:relative;font:800 25px var(--sans);letter-spacing:.02em;color:#163b4c;
+  border-bottom:2px solid #315b69;padding-bottom:12px;margin:0 0 20px;
+}
+.dossier-paper p{position:relative;font:12px var(--mono);margin:8px 0}
+.dossier-paper b{color:#315b69}
+.dossier-meta-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.dossier-meta-grid div{padding:12px;border:1px solid #c6ceca;background:#e9eee9;border-radius:4px}
+.dossier-meta-grid span{display:block;font:9px var(--mono);letter-spacing:.1em;color:#687b7e}
+.dossier-meta-grid b{display:block;margin-top:5px;font:600 12px var(--mono);color:#183d4d}
+.status-live{color:#24734e!important}
+
+.document-rule{position:relative;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #9ba9a5;padding:10px 0;font:10px var(--mono);letter-spacing:.1em;color:#315b69}
+.operation-log{position:relative;max-height:270px;overflow:auto}
+.operation-row{display:flex;justify-content:space-between;gap:15px;padding:11px 2px;border-bottom:1px dotted #b3bbb5;font-size:12px}
+.operation-row div{display:flex;flex-direction:column;gap:4px}
+.operation-row div span{font:9px var(--mono);color:#718184}
+.operation-row div b{font-weight:600}
+.operation-row strong{white-space:nowrap;color:#1d4657;font:600 12px var(--mono)}
+.empty-log{padding:25px;text-align:center;color:#7b8886;font:10px var(--mono)}
+
+.terminate-action{position:relative;display:flex;justify-content:flex-end;margin-top:22px}
+.btn-terminate{
+  padding:11px 16px;border:1px solid #b45c62;background:#f5e7e5;color:#8f303b;
+  font:700 10px var(--mono);letter-spacing:.14em;border-radius:4px;transition:.2s;
+}
+.btn-terminate:hover{background:#efd2d0;box-shadow:0 0 20px rgba(180,92,98,.3)}
+
+/* ================= BOOK / MEMOIRS ================= */
+.book{
+  display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:640px;
+  perspective:1400px;width:min(980px,100%);
+}
+.page{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  padding:30px 25px 22px;background:var(--paper);overflow:auto;
+}
+.page-front{border-right:1px solid #c4c9c2}
+.page-back{display:none;background:var(--paper-2)}
+.page h3{font-size:21px;margin:0 0 8px}
+.page-kicker{position:relative;font:9px var(--mono);letter-spacing:.18em;color:#738385;margin-bottom:15px;font-weight:600}
+.document-subtitle{display:block;margin-top:5px;font:9px var(--mono);letter-spacing:.1em;color:#76878a}
+
+/* ---- memoir selection bar ---- */
+.memoir-toolbar{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 10px;margin:6px 0 10px;
+  border:1px solid #a9bab4;background:#dfe8e2;border-radius:4px;
+  font:9px var(--mono);letter-spacing:.1em;color:#315b69;
+}
+.memoir-toolbar label{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;user-select:none}
+.memoir-toolbar input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;width:15px;height:15px;
+  border:1px solid #6f8f88;background:#f4f8f3;border-radius:3px;
+  position:relative;cursor:pointer;flex:none;transition:.15s;
+}
+.memoir-toolbar input[type="checkbox"]:checked{background:#214b5a;border-color:#214b5a}
+.memoir-toolbar input[type="checkbox"]:checked:after{
+  content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  color:#fff;font-size:11px;font-weight:700;
+}
+.memoir-toolbar .sel-count{color:#8f303b;font-weight:700}
+.memoir-toolbar .bulk-term-btn{
+  padding:6px 10px;border:1px solid #b45c62;background:#f5e7e5;color:#8f303b;
+  font:700 9px var(--mono);letter-spacing:.1em;border-radius:3px;
+  opacity:.4;pointer-events:none;transition:.2s;
+}
+.memoir-toolbar .bulk-term-btn.active{opacity:1;pointer-events:auto}
+.memoir-toolbar .bulk-term-btn.active:hover{background:#efd2d0;box-shadow:0 0 12px rgba(180,92,98,.3)}
+
+/* ---- memoir rows (now with checkbox column) ---- */
+.memoirs-document-head{
+  display:grid;grid-template-columns:24px 82px 1fr auto;gap:8px;
+  padding:7px 5px;border-bottom:1px solid #829a99;
+  font:8px var(--mono);letter-spacing:.06em;color:#668087;font-weight:600;
+}
+.audit-list{position:relative;flex:1;min-height:180px}
+.memoir-entry{
+  position:relative;display:grid;grid-template-columns:24px 82px 1fr auto;
+  gap:8px;align-items:start;padding:10px 5px;
+  border-bottom:1px dotted #c0c8c0;font-size:10px;transition:.15s;
+}
+.memoir-entry.selectable{cursor:pointer}
+.memoir-entry.selectable:hover{background:rgba(33,75,90,.06)}
+.memoir-entry.selected{background:rgba(180,92,98,.08)}
+.memoir-entry input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;width:15px;height:15px;
+  border:1px solid #8fa7a1;background:#f4f8f3;border-radius:3px;
+  position:relative;cursor:pointer;flex:none;transition:.15s;margin-top:1px;
+}
+.memoir-entry input[type="checkbox"]:checked{background:#8f303b;border-color:#8f303b}
+.memoir-entry input[type="checkbox"]:checked:after{
+  content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  color:#fff;font-size:11px;font-weight:700;
+}
+.memoir-entry input[type="checkbox"]:disabled{opacity:.3;cursor:not-allowed}
+.memoir-date b{display:block;font:600 10px var(--mono);color:#315b69}
+.memoir-date small,.memoir-description small{display:block;margin-top:4px;font:8px var(--mono);color:#7a8986}
+.memoir-description b{display:block;font-size:10px;font-weight:600;color:#263c42}
+.memoir-entry>strong{font:600 10px var(--mono);white-space:nowrap;color:#234d5b}
+.memoir-entry.is-terminated .memoir-description small{color:#a24d55}
+.memoir-entry.is-terminated{opacity:.65}
+.memoir-entry.is-terminated .memoir-tag{
+  display:inline-block;margin-left:6px;padding:1px 5px;
+  border:1px solid #a24d55;color:#a24d55;border-radius:3px;
+  font:8px var(--mono);letter-spacing:.08em;font-weight:700;
+}
+.memoirs-empty{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:42px 12px;text-align:center;color:#7d8d89;
+}
+.memoirs-empty svg{width:30px;height:30px;stroke:#668b91;fill:none;stroke-width:1.3}
+.memoirs-empty b{font:600 12px var(--mono);color:#3c5a61}
+.memoirs-empty span{font-size:10px}
+
+.document-total{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-top:auto;padding:13px 10px;border-top:2px solid #315b69;background:#e7ece6;
+}
+.document-total span{font:9px var(--mono);letter-spacing:.08em;color:#536d70}
+.document-total b{font:800 15px var(--sans);color:#193e4c}
+.page-counter{display:block;text-align:right;margin-top:7px;font:8px var(--mono);color:#87938f}
+
+.document-pagination{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #c5ccc5}
+.document-pagination button{
+  display:flex;align-items:center;gap:4px;padding:7px 10px;
+  border:1px solid #9eaeaa;background:#e4eae4;color:#315663;
+  font:600 9px var(--mono);border-radius:3px;transition:.2s;
+}
+.document-pagination button:hover:not(:disabled){background:#d4e0d8}
+.document-pagination button:disabled{opacity:.35;cursor:not-allowed}
+.document-pagination svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5}
+.document-pagination span{font:9px var(--mono);color:#70817e}
+
+.swipe-hint{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:14px;padding:11px;border:1px solid #9caaa5;background:#e5ebe5;
+  color:#315b69;font:600 10px var(--mono);border-radius:3px;transition:.2s;width:100%;
+}
+.swipe-hint:hover{background:#d8e3d8;border-color:#6f8f88}
+.swipe-hint svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+.summary-cover{position:relative;padding:20px 14px;margin:18px 0;background:#dfe8e2;border:1px solid #b8c9c0;border-radius:4px}
+.summary-cover span,.summary-breakdown>span{font:9px var(--mono);letter-spacing:.16em;color:#607d7c;font-weight:600}
+.summary-cover h4{font:800 25px var(--sans);color:#234b58;margin:7px 0}
+.summary-cover p{font-size:10px;color:#71817b;margin:0}
+.summary-stat{position:relative;display:flex;justify-content:space-between;padding:11px 3px;border-bottom:1px dotted #b7c2b9;font:9px var(--mono);color:#637875}
+.summary-stat b{font:600 13px var(--mono);color:#294f5b}
+.summary-breakdown{position:relative;margin-top:18px}
+.summary-breakdown>div{display:flex;justify-content:space-between;gap:10px;padding:9px 3px;border-bottom:1px dotted #b7c2b9;font-size:10px;color:#405b5e}
+.summary-breakdown>div b{font:600 10px var(--mono);color:#294f5b}
+.summary-breakdown p{font-size:10px;color:#7b8984}
+.summary-grand{
+  position:relative;display:flex;justify-content:space-between;gap:10px;
+  margin-top:auto;padding:14px 10px;background:#214b5a;color:#fff;border-radius:4px;
+}
+.summary-grand span{font:9px var(--mono);letter-spacing:.1em}
+.summary-grand b{font:800 16px var(--sans)}
+
+/* ================= MONTH CONTROLS ================= */
+.month-controls{
+  position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:7px;
+  margin:12px 0 15px;padding:10px;background:#e6ebe6;
+  border:1px solid #c6d0c9;border-radius:4px;
+}
+.month-controls label{display:flex;align-items:center;gap:5px;margin-right:4px;font:9px var(--mono);letter-spacing:.1em;color:#42616b;font-weight:600}
+.month-controls svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5}
+.month-controls select,.month-controls button{
+  min-height:32px;padding:5px 9px;border:1px solid #aabbb7;background:#f8f8f2;
+  color:#284957;font:10px var(--mono);border-radius:3px;
+}
+.month-controls button{background:#214b5a;color:#fff;cursor:pointer;transition:.2s}
+.month-controls button:hover{background:#2d6274}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:820px){
+  body{padding:14px 14px 100px}
+  .topbar{padding:12px 14px;margin-bottom:12px}
+  .brand-mark{width:42px;height:42px}
+  .brand-name{font-size:13px}.brand-sub{font-size:8px}
+  .chip{padding:7px 10px;font-size:9px}
+  .status-bar{padding:9px 13px;font-size:9px;margin-bottom:14px}
+  .book{display:block;min-height:0;max-height:88vh;overflow:auto}
+  .page{min-height:590px;padding:26px 18px 18px}
+  .page-back{min-height:520px}
+  .dossier-paper{padding:30px 18px}
+  .section-heading h2{font-size:24px}
+  .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dossier-folder{min-height:190px;padding:18px 13px 13px}
+  .folder-title{font-size:18px}
+  .folder-meta{font-size:8px}
+  .nav-item{min-width:0;flex:1;padding:10px 6px;font-size:9px;gap:6px}
+  .month-controls label{width:100%}
+  .month-controls select{flex:1}
+  .memoir-entry{grid-template-columns:24px 66px 1fr auto;gap:5px}
+  .memoirs-document-head{grid-template-columns:24px 66px 1fr auto;font-size:7px}
+  .memoir-entry>strong{font-size:9px}
+  .memoir-toolbar{flex-wrap:wrap}
+  .memoir-toolbar .bulk-term-btn{width:100%;justify-content:center;text-align:center;padding:7px}
+}
+@media(max-width:520px){
+  .top-meta .chip:last-child{display:none}
+  .folder-grid{grid-template-columns:1fr}
+  .dossier-folder{min-height:180px}
+  .dossier-meta-grid{grid-template-columns:1fr}
+  .status-bar{flex-direction:column;align-items:flex-start;gap:6px}
+  .operation-row{font-size:11px}
+}
+</style>
 </head>
 <body>
-  <main class="container">
-    <header>
+<main class="container">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="3.5"/>
+          <path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>
+          <path d="M12 2v1.5M12 12.5V14"/>
+        </svg>
+      </div>
       <div>
-        <h2 id="display-agent">AUTHENTICATING...</h2>
-        <p>PERSONNEL RECORDS // ARCHIVE ACCESS GRANTED</p>
+        <div class="brand-name">CORE<span> / </span>PROFILES</div>
+        <div class="brand-sub">PERSONNEL ARCHIVE · CLASSIFIED</div>
       </div>
-      <div class="header-seal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
-        SECURE NODE / PROFILE
-      </div>
-    </header>
-
-    <section id="vagentSection"></section>
-
-    <div class="primary-actions">
-      <button class="action-btn" onclick="openMemoirs('ALL')">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M16 3v4h4M8 12h8M8 16h8"/></svg>
-        OPEN MASTER MEMOIRS
-      </button>
-      <button class="action-btn" id="btnBack" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-        CLOSE ACTIVE VIEW
-      </button>
     </div>
-  </main>
-
-  <div id="noirOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Agent dossier">
-    <div class="dossier-paper">
-      <button class="close-btn" onclick="closeNoir()" aria-label="Close">×</button>
-      <h3>PERSONNEL DOSSIER</h3>
-      <p><b>MISSION REF:</b> <span id="n-order">---</span></p>
-      <p><b>vAGENT ID:</b> <span id="n-vagent">---</span></p>
-      <div id="n-content"></div>
-      <div class="terminate-action">
-        <button class="btn-terminate" onclick="terminateAgent(window.currentDossierId)">TERMINATE DOSSIER</button>
+    <div class="top-meta" style="display:flex;gap:10px">
+      <div class="chip"><span class="dot"></span><span>SECURE ARCHIVE</span></div>
+      <div class="chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg>
+        <span>NODE 03</span>
       </div>
-      <div style="position:relative;text-align:right;margin-top:15px;font:600 12px var(--mono);color:#244d5a">TOTAL EXPENSES: <span id="n-total">₱0.00</span></div>
     </div>
+  </header>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <div class="status-left"><strong>SYSTEM TIME</strong><span id="clock">00:00:00</span></div>
+    <div class="status-right"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);display:inline-block"></span>ARCHIVE STABLE</div>
   </div>
 
-  <div id="memoirsOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Master memoirs archive">
-    <div class="book" id="dossierBook">
-      <section id="p1" class="page page-front">
-        <button class="close-btn" onclick="closeMemoirs()" aria-label="Close">×</button>
-        <div class="page-kicker">CENTRAL INTELLIGENCE ARCHIVE / FINANCIAL RECORDS</div>
-        <h3>AUDIT MEMOIRS</h3>
-        <p id="target-name">MASTER MEMOIRS</p>
-        <div id="active-list" class="audit-list"></div>
-        <div id="total-container" style="margin-top:auto;padding-top:12px">
-          <div id="total-val"></div>
-        </div>
-        <button id="flipNextBtn" class="swipe-hint" onclick="flipPage(true)">VIEW ARCHIVE SUMMARY <span>→</span></button>
-      </section>
-      <section id="p2" class="page page-back">
-        <button class="close-btn" onclick="closeMemoirs()" aria-label="Close">×</button>
-        <div class="page-kicker">CENTRAL INTELLIGENCE ARCHIVE / REPORT 02</div>
-        <h3>PERIOD SUMMARY</h3>
-        <div id="weapon-system-breakdown" class="audit-list"></div>
-        <div style="position:relative;margin-top:auto;text-align:center;padding-top:12px">
-          <b style="font:600 10px var(--mono);color:#526e70">ARCHIVE GRAND TOTAL</b>
-          <div style="font:700 23px var(--display);color:#214b5a">₱<span id="total-val-p2">0.00</span></div>
-        </div>
-        <button class="swipe-hint" onclick="flipPage(false)">← RETURN TO LEDGER</button>
-      </section>
+  <!-- AGENT HEADER -->
+  <section class="section-heading">
+    <div>
+      <div class="eyebrow">PERSONNEL RECORDS · ARCHIVE ACCESS GRANTED</div>
+      <h2 id="display-agent">AUTHENTICATING...</h2>
+      <p>Central Intelligence Archive · Verified Agent Folder</p>
+    </div>
+    <div class="record-count" id="record-count">0 RECORDS</div>
+  </section>
+
+  <!-- FOLDER GRID (rendered by script) -->
+  <section id="vagentSection"></section>
+
+  <!-- ACTION BUTTONS -->
+  <div class="primary-actions">
+    <button class="action-btn" onclick="openMemoirs('ALL')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M16 3v4h4M8 12h8M8 16h8"/></svg>
+      OPEN MASTER MEMOIRS
+    </button>
+    <button class="action-btn" id="btnBack" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      CLOSE ACTIVE VIEW
+    </button>
+  </div>
+</main>
+
+<!-- ================= DOSSIER OVERLAY ================= -->
+<div id="noirOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Agent dossier">
+  <div class="dossier-paper">
+    <button class="close-btn" onclick="closeNoir()" aria-label="Close">×</button>
+    <h3>PERSONNEL DOSSIER</h3>
+    <p><b>MISSION REF:</b> <span id="n-order">---</span></p>
+    <p><b>vAGENT ID:</b> <span id="n-vagent">---</span></p>
+    <div id="n-content"></div>
+    <div class="terminate-action">
+      <button class="btn-terminate" onclick="terminateAgent(window.currentDossierId)">TERMINATE DOSSIER</button>
+    </div>
+    <div style="position:relative;text-align:right;margin-top:15px;font:700 12px var(--mono);color:#244d5a">
+      TOTAL EXPENSES: <span id="n-total">₱0.00</span>
     </div>
   </div>
+</div>
 
-  <nav class="bottom-nav">
-    <a href="dashboard.html" class="nav-item">DASHBOARD</a>
-    <a href="intel.html" class="nav-item">INTEL</a>
-    <a href="profile.html" class="nav-item active">PROFILE</a>
-  </nav>
+<!-- ================= MASTER MEMOIRS OVERLAY ================= -->
+<div id="memoirsOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Master memoirs archive">
+  <div class="book" id="dossierBook">
+    <section id="p1" class="page page-front">
+      <button class="close-btn" onclick="closeMemoirs()" aria-label="Close">×</button>
+      <div class="page-kicker">CENTRAL INTELLIGENCE ARCHIVE / FINANCIAL RECORDS</div>
+      <h3>AUDIT MEMOIRS</h3>
+      <p id="target-name">MASTER MEMOIRS</p>
 
-  <script type="module" src="js/config.js"></script>
-  <script type="module" src="js/script.js"></script>
+      <!-- NEW: selection toolbar -->
+      <div class="memoir-toolbar">
+        <label>
+          <input type="checkbox" id="select-all-memoirs">
+          <span>SELECT ALL</span>
+          <span class="sel-count" id="sel-count">(0)</span>
+        </label>
+        <button class="bulk-term-btn" id="bulk-terminate-btn" type="button">
+          ⚠ TERMINATE SELECTED
+        </button>
+      </div>
+
+      <div id="active-list" class="audit-list"></div>
+      <div id="total-container" style="margin-top:auto;padding-top:12px">
+        <div id="total-val"></div>
+      </div>
+      <button id="flipNextBtn" class="swipe-hint" onclick="flipPage(true)">
+        VIEW ARCHIVE SUMMARY
+        <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </section>
+
+    <section id="p2" class="page page-back">
+      <button class="close-btn" onclick="closeMemoirs()" aria-label="Close">×</button>
+      <div class="page-kicker">CENTRAL INTELLIGENCE ARCHIVE / REPORT 02</div>
+      <h3>PERIOD SUMMARY</h3>
+      <div id="weapon-system-breakdown" class="audit-list"></div>
+      <div style="position:relative;margin-top:auto;text-align:center;padding-top:12px">
+        <b style="font:600 10px var(--mono);color:#526e70">ARCHIVE GRAND TOTAL</b>
+        <div style="font:800 23px var(--sans);color:#214b5a">₱<span id="total-val-p2">0.00</span></div>
+      </div>
+      <button class="swipe-hint" onclick="flipPage(false)">
+        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        RETURN TO LEDGER
+      </button>
+    </section>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <a href="dashboard.html" class="nav-item">DASHBOARD</a>
+  <a href="intel.html" class="nav-item">INTEL</a>
+  <a href="profile.html" class="nav-item active">PROFILE</a>
+</nav>
+
+<!-- LIVE CLOCK -->
+<script>
+  setInterval(() => {
+    const el = document.getElementById('clock');
+    if (el) el.textContent = new Date().toLocaleTimeString('en-GB');
+  }, 1000);
+</script>
+
+<script type="module" src="js/config.js"></script>
+<script type="module" src="js/script.js"></script>
 </body>
 </html>

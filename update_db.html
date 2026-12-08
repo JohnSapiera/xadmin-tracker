@@ -6,12 +6,12 @@
   <title>CIA // DIRECTORATE OF OPERATIONS // NODE ENLISTMENT</title>
 
   <meta name="theme-color" content="#020608">
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg: #020608;
-      --panel: rgba(5, 14, 19, 0.92);
+      --panel: rgba(5, 14, 19, 0.94);
       --cyan: #00f2ff;
       --cyan-dim: rgba(0, 242, 255, 0.14);
       --cyan-glow: rgba(0, 242, 255, 0.35);
@@ -20,30 +20,40 @@
       --green: #00ff66;
       --red: #ff2a55;
       --text-main: #d8eef2;
-      --text-muted: #56737d;
+      --text-muted: #5c7b86;
       --border: rgba(0, 242, 255, 0.25);
       --font-mono: 'Share Tech Mono', monospace;
       --font-ui: 'Rajdhani', sans-serif;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
 
     body {
-      min-height: 100vh;
       background-color: var(--bg);
       background-image: 
         linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px),
-        radial-gradient(circle at 50% 40%, #091e26 0%, #020608 75%);
-      background-size: 24px 24px, 24px 24px, 100% 100%;
+        radial-gradient(circle at 50% 35%, #091e26 0%, #020608 78%);
+      background-size: 22px 22px, 22px 22px, 100% 100%;
       font-family: var(--font-mono);
       color: var(--text-main);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      overflow-x: hidden;
+      padding: 12px;
     }
 
     /* CRT Scanlines */
@@ -51,7 +61,7 @@
       content: '';
       position: fixed;
       inset: 0;
-      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0px, rgba(0, 0, 0, 0.18) 1px, transparent 1px, transparent 3px);
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0px, rgba(0, 0, 0, 0.16) 1px, transparent 1px, transparent 3px);
       pointer-events: none;
       z-index: 999;
     }
@@ -59,35 +69,36 @@
     /* Classification Banner */
     .class-banner {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       background: rgba(255, 42, 85, 0.12);
       border: 1px solid rgba(255, 42, 85, 0.4);
       color: var(--red);
-      font-size: 9px;
-      letter-spacing: 3px;
+      font-size: clamp(8px, 2.3vw, 9.5px);
+      letter-spacing: clamp(1px, 0.5vw, 2.5px);
       text-align: center;
-      padding: 4px 0;
-      margin-bottom: 10px;
+      padding: 5px 8px;
+      margin-bottom: 8px;
       font-weight: 700;
       text-transform: uppercase;
+      line-height: 1.3;
     }
 
     /* Main Terminal Container */
     .terminal {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       background: var(--panel);
       border: 1px solid var(--border);
-      padding: 22px 18px;
+      padding: 18px 14px;
       position: relative;
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 242, 255, 0.04);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), inset 0 0 20px rgba(0, 242, 255, 0.04);
     }
 
     /* Tactical Corner Brackets */
     .bracket {
       position: absolute;
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       border-color: var(--cyan);
       border-style: solid;
       pointer-events: none;
@@ -102,33 +113,45 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+    .header-left {
+      min-width: 0;
+      flex: 1;
     }
     .agency-id {
       font-family: var(--font-ui);
       font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 2px;
+      font-size: clamp(14px, 4.2vw, 17px);
+      letter-spacing: 1.5px;
       color: var(--cyan);
       text-shadow: 0 0 10px var(--cyan-glow);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .agency-sub {
-      font-size: 9px;
+      font-size: clamp(8px, 2.2vw, 9px);
       color: var(--text-muted);
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .live-pill {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 9px;
+      gap: 5px;
+      font-size: 8.5px;
       color: var(--green);
       background: rgba(0, 255, 102, 0.08);
       border: 1px solid rgba(0, 255, 102, 0.3);
-      padding: 3px 8px;
-      letter-spacing: 1px;
+      padding: 4px 7px;
+      letter-spacing: 0.8px;
+      flex-shrink: 0;
     }
     .dot {
       width: 6px;
@@ -140,23 +163,30 @@
     }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 
-    /* Radar + Telemetry Grid */
+    /* Radar + Telemetry Box (Mobile-First Responsive) */
     .intel-grid {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 14px;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(0, 242, 255, 0.15);
+      border: 1px solid rgba(0, 242, 255, 0.16);
       padding: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 390px) {
+      .intel-grid {
+        flex-direction: row;
+        align-items: center;
+      }
     }
 
     .radar-box {
       position: relative;
-      width: 106px;
-      height: 106px;
+      width: 88px;
+      height: 88px;
       margin: 0 auto;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -167,8 +197,8 @@
       border: 1px solid var(--cyan-dim);
       border-radius: 50%;
     }
-    .r-circle.c2 { inset: 18px; border-style: dashed; }
-    .r-circle.c3 { inset: 36px; }
+    .r-circle.c2 { inset: 15px; border-style: dashed; }
+    .r-circle.c3 { inset: 30px; }
     .r-crosshair::before, .r-crosshair::after {
       content: '';
       position: absolute;
@@ -180,67 +210,119 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent 270deg, rgba(0, 242, 255, 0.5) 360deg);
+      background: conic-gradient(from 0deg, transparent 270deg, rgba(0, 242, 255, 0.55) 360deg);
       animation: spin 2.2s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .r-core {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: var(--cyan);
-      box-shadow: 0 0 15px var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
       z-index: 2;
     }
 
     /* Telemetry Specs */
     .telemetry {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
       font-size: 10px;
-      line-height: 1.65;
+      line-height: 1.5;
     }
     .t-row {
       display: flex;
       justify-content: space-between;
-      border-bottom: 1px dashed rgba(86, 115, 125, 0.25);
-      padding: 2px 0;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(92, 123, 134, 0.25);
+      padding: 3px 0;
     }
-    .t-key { color: var(--text-muted); }
-    .t-val { color: var(--text-main); text-align: right; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .t-row:last-child { border-bottom: none; }
+    .t-key {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      font-size: 9px;
+    }
+    .t-val {
+      color: var(--text-main);
+      text-align: right;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 9.5px;
+    }
 
     /* Signature Box */
     .sig-panel {
       background: #010406;
       border: 1px solid var(--border);
       border-left: 3px solid var(--cyan);
-      padding: 10px 12px;
-      margin-bottom: 14px;
+      padding: 9px 10px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
-    .sig-label { font-size: 9px; color: var(--text-muted); letter-spacing: 1.5px; }
-    .sig-code { font-size: 14px; color: var(--green); font-weight: 700; letter-spacing: 1.5px; text-shadow: 0 0 8px rgba(0, 255, 102, 0.3); }
+    .sig-left {
+      min-width: 0;
+      flex: 1;
+    }
+    .sig-label {
+      font-size: 8.5px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+    .sig-code {
+      font-size: clamp(12px, 3.8vw, 14px);
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px rgba(0, 255, 102, 0.3);
+      overflow-wrap: anywhere;
+    }
+    .sig-badge {
+      font-size: 8.5px;
+      color: var(--cyan);
+      text-align: right;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
 
     /* Status & Progress */
     .status-bar {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .status-top {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 5px;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 6px;
+    }
+    @media (min-width: 390px) {
+      .status-top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+      }
     }
     .status-main {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       color: var(--cyan);
     }
     .status-main.ok { color: var(--green); }
     .status-main.warn { color: var(--amber); }
     .status-main.err { color: var(--red); }
-    .status-sub { font-size: 9px; color: var(--text-muted); }
+    .status-sub {
+      font-size: 9px;
+      color: var(--text-muted);
+    }
 
     .p-track {
       height: 3px;
@@ -260,13 +342,14 @@
     .console-log {
       background: #000;
       border: 1px solid rgba(0, 242, 255, 0.18);
-      height: 82px;
+      height: 76px;
       overflow-y: auto;
-      padding: 8px 10px;
-      font-size: 9.5px;
-      line-height: 1.5;
+      padding: 8px 9px;
+      font-size: 9px;
+      line-height: 1.45;
       color: #8aa6b0;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      word-break: break-word;
     }
     .console-log::-webkit-scrollbar { width: 3px; }
     .console-log::-webkit-scrollbar-thumb { background: var(--cyan); }
@@ -279,7 +362,7 @@
     .control-section {
       display: none;
       border-top: 1px solid var(--border);
-      padding-top: 14px;
+      padding-top: 12px;
       animation: slideUp 0.3s ease;
     }
     .control-section.active { display: block; }
@@ -289,12 +372,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
     .field-lbl {
-      font-size: 9.5px;
+      font-size: 9px;
       color: var(--cyan);
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
     }
     .toggle-add-btn {
       background: transparent;
@@ -302,12 +386,13 @@
       color: var(--amber);
       font-family: var(--font-mono);
       font-size: 9px;
-      padding: 2px 8px;
+      padding: 4px 8px;
       cursor: pointer;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
+      flex-shrink: 0;
       transition: 0.2s;
     }
-    .toggle-add-btn:hover {
+    .toggle-add-btn:active {
       background: var(--amber-dim);
     }
 
@@ -318,13 +403,25 @@
       color: var(--green);
       font-family: var(--font-mono);
       font-size: 12px;
-      padding: 11px 12px;
+      padding: 12px 10px;
       margin-bottom: 12px;
       outline: none;
+      border-radius: 0;
+      appearance: none;
+    }
+    .intel-select {
+      padding-right: 28px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--cyan) 50%),
+        linear-gradient(135deg, var(--cyan) 50%, transparent 50%);
+      background-position: calc(100% - 16px) center, calc(100% - 11px) center;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      text-overflow: ellipsis;
     }
     .intel-select:focus, .intel-input:focus {
       border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 242, 255, 0.2);
+      box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
     }
 
     /* New Admin Creation Drawer */
@@ -336,15 +433,25 @@
       margin-bottom: 12px;
     }
     .new-admin-box.open { display: block; }
+    .new-admin-hint {
+      font-size: 8.5px;
+      color: var(--amber);
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      line-height: 1.3;
+    }
     .new-admin-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
     .new-admin-row .intel-input {
       margin-bottom: 0;
       color: var(--amber);
       border-color: rgba(255, 176, 0, 0.4);
       text-transform: uppercase;
+      min-width: 0;
+      flex: 1;
+      padding: 10px 8px;
     }
     .btn-create-admin {
       background: var(--amber);
@@ -353,32 +460,27 @@
       font-family: var(--font-ui);
       font-weight: 700;
       font-size: 11px;
-      padding: 0 14px;
-      letter-spacing: 1.5px;
+      padding: 0 12px;
+      letter-spacing: 1px;
       cursor: pointer;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-create-admin:disabled { opacity: 0.5; cursor: not-allowed; }
 
     /* Primary Action Button */
     .btn-save-device {
       width: 100%;
-      padding: 13px;
-      background: rgba(0, 255, 102, 0.08);
+      padding: 13px 10px;
+      background: rgba(0, 255, 102, 0.1);
       border: 1px solid var(--green);
       color: var(--green);
       font-family: var(--font-ui);
       font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 3px;
+      font-size: clamp(12px, 3.6vw, 14px);
+      letter-spacing: 2px;
       cursor: pointer;
       text-transform: uppercase;
-      transition: 0.25s;
-      position: relative;
-    }
-    .btn-save-device:hover {
-      background: rgba(0, 255, 102, 0.18);
-      box-shadow: 0 0 20px rgba(0, 255, 102, 0.25);
+      transition: 0.2s;
     }
     .btn-save-device:active {
       background: var(--green);
@@ -393,15 +495,16 @@
       margin-top: 12px;
       display: flex;
       justify-content: space-between;
+      gap: 8px;
       font-size: 8px;
       color: var(--text-muted);
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
     }
   </style>
 </head>
 <body>
 
-  <div class="class-banner">TOP SECRET // SCI // NOFORN // CLEARANCE LEVEL 5</div>
+  <div class="class-banner">TOP SECRET // SCI // NOFORN // CLEARANCE LVL 5</div>
 
   <div class="terminal">
     <div class="bracket b-tl"></div>
@@ -411,13 +514,13 @@
 
     <!-- Header -->
     <div class="sys-header">
-      <div>
+      <div class="header-left">
         <div class="agency-id">LANGLEY // BLACKSITE</div>
         <div class="agency-sub">MULTI-NODE DEVICE AUTHORIZATION</div>
       </div>
       <div class="live-pill">
         <span class="dot"></span>
-        <span>UPLINK_READY</span>
+        <span>UPLINK</span>
       </div>
     </div>
 
@@ -433,21 +536,21 @@
       </div>
 
       <div class="telemetry">
-        <div class="t-row"><span class="t-key">NODE_MODEL:</span><span class="t-val" id="specBrand">PROBING...</span></div>
-        <div class="t-row"><span class="t-key">OS_KERNEL:</span><span class="t-val" id="specOs">PROBING...</span></div>
-        <div class="t-row"><span class="t-key">GPU_CHIP:</span><span class="t-val" id="specGpu">PROBING...</span></div>
-        <div class="t-row"><span class="t-key">MATRIX_RES:</span><span class="t-val" id="specRes">PROBING...</span></div>
-        <div class="t-row"><span class="t-key">CPU_CORES:</span><span class="t-val" id="specCores">--</span></div>
+        <div class="t-row"><span class="t-key">MODEL:</span><span class="t-val" id="specBrand">PROBING...</span></div>
+        <div class="t-row"><span class="t-key">SYSTEM:</span><span class="t-val" id="specOs">PROBING...</span></div>
+        <div class="t-row"><span class="t-key">GPU:</span><span class="t-val" id="specGpu">PROBING...</span></div>
+        <div class="t-row"><span class="t-key">SCREEN:</span><span class="t-val" id="specRes">PROBING...</span></div>
+        <div class="t-row"><span class="t-key">CORES:</span><span class="t-val" id="specCores">--</span></div>
       </div>
     </div>
 
     <!-- Hardware Fingerprint -->
     <div class="sig-panel">
-      <div>
+      <div class="sig-left">
         <div class="sig-label">DEVICE_CRYPTO_SIGNATURE</div>
         <div class="sig-code" id="fpValue">CALCULATING...</div>
       </div>
-      <div style="font-size: 9px; color: var(--cyan); text-align: right;">
+      <div class="sig-badge">
         SHA-HEX<br>NODE_ID
       </div>
     </div>
@@ -469,14 +572,14 @@
     <!-- Enlistment & Admin Controls -->
     <div class="control-section" id="enlistForm">
       <div class="label-row">
-        <label class="field-lbl" for="agentSelect">TARGET_ADMIN_CLEARANCE:</label>
+        <label class="field-lbl" for="agentSelect">ADMIN_CLEARANCE:</label>
         <button type="button" class="toggle-add-btn" id="toggleNewAdminBtn">+ ADD ADMIN</button>
       </div>
 
       <!-- Collapsible Add Admin Panel -->
       <div class="new-admin-box" id="newAdminBox">
-        <div style="font-size: 8.5px; color: var(--amber); margin-bottom: 6px; letter-spacing: 1px;">
-          REGISTER NEW ADMIN OPERATIVE (AUTO-PREFIX: AGENT_)
+        <div class="new-admin-hint">
+          REGISTER NEW ADMIN (AUTO-PREFIX: AGENT_)
         </div>
         <div class="new-admin-row">
           <input type="text" id="newAdminInput" class="intel-input" placeholder="e.g. AGENT_VIPER" maxlength="20" />
@@ -493,8 +596,8 @@
     </div>
 
     <div class="footer-meta">
-      <span>PROTOCOL: MULTI-DEVICE_ARRAY</span>
-      <span>SYS_VER: 4.9.2-INTEL</span>
+      <span>MULTI-DEVICE_ARRAY</span>
+      <span>SYS_4.9.2-MOBILE</span>
     </div>
   </div>
 
@@ -522,14 +625,14 @@ const app = initializeApp(firebaseConfig);
 const db  = getFirestore(app);
 
 /* ---------- DOM ELEMENTS ---------- */
-const statusMain       = document.getElementById('statusMain');
-const statusSub        = document.getElementById('statusSub');
-const logBox           = document.getElementById('logBox');
-const fpValue          = document.getElementById('fpValue');
-const progressFill     = document.getElementById('progressFill');
-const enlistForm       = document.getElementById('enlistForm');
-const agentSelect      = document.getElementById('agentSelect');
-const syncBtn          = document.getElementById('syncBtn');
+const statusMain        = document.getElementById('statusMain');
+const statusSub         = document.getElementById('statusSub');
+const logBox            = document.getElementById('logBox');
+const fpValue           = document.getElementById('fpValue');
+const progressFill      = document.getElementById('progressFill');
+const enlistForm        = document.getElementById('enlistForm');
+const agentSelect       = document.getElementById('agentSelect');
+const syncBtn           = document.getElementById('syncBtn');
 
 const toggleNewAdminBtn = document.getElementById('toggleNewAdminBtn');
 const newAdminBox       = document.getElementById('newAdminBox');
@@ -597,7 +700,6 @@ async function loadAdminsFromRegistry() {
 
     snap.forEach(docSnap => {
       const name = docSnap.id;
-      // Ignore old AGENT_JFSN if still in DB, only load AGENT_LZ & future created admins
       if (name && name !== 'AGENT_JFSN') {
         existingOptions.add(name);
       }
@@ -609,7 +711,7 @@ async function loadAdminsFromRegistry() {
       opt.value = adminName;
       opt.textContent = adminName === 'AGENT_LZ' 
         ? 'AGENT_LZ [DEFAULT_ADMIN]' 
-        : `${adminName} [AUTHORIZED_ADMIN]`;
+        : `${adminName} [ADMIN]`;
       if (adminName === 'AGENT_LZ') opt.selected = true;
       agentSelect.appendChild(opt);
     });
@@ -627,7 +729,6 @@ async function checkIfEnlisted(sig) {
   log('Querying multi-device clearance arrays…');
 
   try {
-    // Check both new array field (linkedSignatures) and legacy single field (linkedSignature)
     const [arraySnap, legacySnap] = await Promise.all([
       getDocs(query(collection(db, 'agents'), where('linkedSignatures', 'array-contains', sig))),
       getDocs(query(collection(db, 'agents'), where('linkedSignature', '==', sig)))
@@ -694,7 +795,6 @@ createAdminBtn.onclick = async () => {
       createdAt: serverTimestamp()
     }, { merge: true });
 
-    // Add to dropdown and select it
     let exists = Array.from(agentSelect.options).some(o => o.value === rawName);
     if (!exists) {
       const opt = document.createElement('option');
@@ -733,11 +833,10 @@ async function executeUplink() {
       addedAt: new Date().toISOString()
     };
 
-    // Uses arrayUnion so multiple devices can be saved under the same Admin
     await setDoc(doc(db, 'agents', agent), {
       agentName: agent,
-      linkedSignature: currentSignature, // fallback compatibility for single-field checks
-      linkedSignatures: arrayUnion(currentSignature), // multi-device array
+      linkedSignature: currentSignature,
+      linkedSignatures: arrayUnion(currentSignature),
       authorizedDevices: arrayUnion(deviceMeta),
       lastSync: serverTimestamp()
     }, { merge: true });
@@ -771,12 +870,11 @@ async function init() {
     hardwareSpecs    = getHardwareSpecs();
     currentSignature = generateSignature(hardwareSpecs);
 
-    // Populate Telemetry UI
     document.getElementById('specBrand').textContent = hardwareSpecs.brand;
     document.getElementById('specOs').textContent    = hardwareSpecs.plt;
     document.getElementById('specGpu').textContent   = hardwareSpecs.gpu;
     document.getElementById('specRes').textContent   = hardwareSpecs.res;
-    document.getElementById('specCores').textContent = `${hardwareSpecs.cores} CORES / ${hardwareSpecs.mem}GB`;
+    document.getElementById('specCores').textContent = `${hardwareSpecs.cores}C / ${hardwareSpecs.mem}GB`;
     fpValue.textContent = currentSignature;
 
     log(`Hardware signature locked: ${currentSignature}`, 'ok');
